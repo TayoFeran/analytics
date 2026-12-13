@@ -1,0 +1,5 @@
+node_modules/
+# Rendered videos, captions and voice samples
+out/
+# Narration written by narrate.py, rebuilt from the lesson scripts
+public/audio/
