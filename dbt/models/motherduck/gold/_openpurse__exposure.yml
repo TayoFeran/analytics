@@ -1,0 +1,25 @@
+version: 2
+
+# OpenPurse lives in its own repo (docs/restructure/OPENPURSE.md), so no CI there runs on
+# dbt changes here. This records what it reads: `dbt ls --select +exposure:openpurse`
+# lists everything a change could break, and the tests on these tables guard it.
+exposures:
+  - name: openpurse
+    label: OpenPurse website
+    type: application
+    maturity: high
+    owner:
+      name: Tayo Feran
+    description: >
+      The public OpenPurse website: FAAC allocations to states and local governments, and
+      Nigeria's economy, as static pages rebuilt every day from prod_dwh. Its queries/*.sql
+      read only the tables below, by schema and name (e.g. datamart.nigeria_faac_state_month),
+      so renaming or dropping one of them, or a column its queries select, breaks the site's
+      next deploy.
+    depends_on:
+      - ref('nigeria_faac_state_month')
+      - ref('nigeria_economy_month')
+      - ref('nigeria_economy_year')
+      - ref('nigeria_faac_lga_allocation')
+      - ref('nigeria_state')
+      - ref('nigeria_administration')

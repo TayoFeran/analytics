@@ -25,6 +25,12 @@ models:
         description: State name as in nigeria_state (FCT for its 6 area councils).
         data_tests:
           - not_null
+          # The site groups councils by zone through nigeria_state, so a state missing
+          # there would drop its councils from the Local governments pages
+          - relationships:
+              arguments:
+                to: ref('nigeria_state')
+                field: state
       - name: lga_sn
         description: The council's number within its state in the LGA table.
         data_tests:
