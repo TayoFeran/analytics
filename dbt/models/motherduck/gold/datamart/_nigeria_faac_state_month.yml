@@ -36,8 +36,55 @@ models:
               arguments:
                 to: ref('nigeria_administration')
                 field: president
+      # Revenue lines, in naira. The OpenPurse site reads each one, so a blank fails here
+      # rather than leaving a gap in a chart.
+      - name: statutory_allocation
+        description: Gross statutory allocation.
+        data_tests:
+          - not_null
+      - name: gross_vat_allocation
+        description: Gross VAT allocation.
+        data_tests:
+          - not_null
+      - name: oil_derivation
+        description: 13% share of derivation (net), for oil-producing states.
+        data_tests:
+          - not_null
+      - name: exchange_gain_difference
+        description: Exchange gain allocation.
+        data_tests:
+          - not_null
+      - name: total_ecology_fund
+        description: Total share of ecology, before the transfer to NDDC/HYPPADEC.
+        data_tests:
+          - not_null
+      - name: others_income
+        description: One-off distributions, augmentation, EMTL, solid minerals and the like.
+        data_tests:
+          - not_null
       - name: total_gross_amount
         description: Gross allocation (sum of the six revenue lines), in naira.
+        data_tests:
+          - not_null
+      # Deduction lines, in naira, read by the site like the revenue lines
+      - name: external_debt
+        description: External debt service deducted at source.
+        data_tests:
+          - not_null
+      - name: contractual_obligation_ispo
+        description: Contractual obligation (ISPO) deductions.
+        data_tests:
+          - not_null
+      - name: transfer_nddc_hyppadec
+        description: Transfer of 50% of the ecology share to NDDC/HYPPADEC.
+        data_tests:
+          - not_null
+      - name: other_deductions_note
+        description: Other deductions (see the report's note).
+        data_tests:
+          - not_null
+      - name: deduction_misc
+        description: VAT deduction.
         data_tests:
           - not_null
       - name: total_deductions

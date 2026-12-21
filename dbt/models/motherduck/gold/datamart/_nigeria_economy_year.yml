@@ -32,16 +32,39 @@ models:
         description: GDP at current prices, in US dollars.
         data_tests:
           - not_null
+      # The rows follow dollar GDP and the other series are joined on, so a new year can
+      # arrive before the World Bank publishes its other figures. A warning, not a failure:
+      # the daily run (FAAC included) still goes ahead, and the gap shows in the build log.
       - name: gdp_naira
         description: GDP at current prices, in naira.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
       - name: real_gdp_growth
         description: Real GDP growth (constant prices) as a fraction (0.041 = 4.1%).
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
       - name: population
         description: Total population, mid-year estimate.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
       - name: gdp_per_person_usd
         description: gdp_usd / population.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
       - name: gdp_per_person_naira
         description: gdp_naira / population.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
       - name: avg_naira_per_usd
         description: >
           Average of the year's monthly official rates. Blank before 2010, when the monthly
