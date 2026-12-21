@@ -10,6 +10,7 @@ dependencies = []
 #   uv run --group pipelines python <script>
 #   uv run --group refine python pipelines/nigeria/refine_faac_reports.py   (laptop only)
 #   uv run --group dev pre-commit run --all-files
+#   uv run --group video python dashboards/nigeria-data-web/videos/narrate.py <lesson>   (laptop only)
 [dependency-groups]
 dbt = [
     "dbt-core>=1.12,<1.13",
@@ -35,6 +36,11 @@ refine = [
     "openpyxl>=3.1,<4",
     "pdfplumber>=0.11,<0.12",
     "python-dotenv>=1,<2",
+]
+video = [
+    "kokoro-onnx>=0.4,<0.5",
+    "python-dotenv>=1,<2",
+    "soundfile>=0.12,<0.14",
 ]
 
 [tool.uv]
