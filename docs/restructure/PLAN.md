@@ -14,7 +14,7 @@
 | 7. Docs | done | this PR |
 | 8. FAAC on MotherDuck | done (#17) | #18 |
 | 9. Retire Fabric | done: Git disconnected, workspace deleted, folders removed | this PR |
-| 10. OpenPurse in its own repo | planned: [OPENPURSE.md](OPENPURSE.md) | |
+| 10. OpenPurse in its own repo | done: [OPENPURSE.md](OPENPURSE.md) | #46, #47, this PR |
 
 Branch protection on `main` was skipped while Fabric Git integration committed straight to `main` (2026-11-01), and turned on once Fabric was retired (2026-11-02): PRs only, `validate` and `dbt-dev` must pass, no admin bypass.
 

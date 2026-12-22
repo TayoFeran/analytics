@@ -1,6 +1,6 @@
 # Phase 10: OpenPurse in its own repo
 
-Status: planned. Progress is tracked in [PLAN.md](PLAN.md).
+Status: done (2026-12-22), apart from step 5's tidying up. Progress is tracked in [PLAN.md](PLAN.md).
 
 The OpenPurse website (`dashboards/nigeria-data-web/`) moves out of `analytics` into a new repo, `TayoFeran/openpurse`. `analytics` keeps everything that builds the warehouse. OpenPurse becomes a separate product that reads from it.
 

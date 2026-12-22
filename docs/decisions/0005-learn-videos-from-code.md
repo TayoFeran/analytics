@@ -3,6 +3,8 @@
 - Status: accepted
 - Date: 2026-12-21
 
+> **Moved (2026-12-22):** the code this describes now lives in the private repo `TayoFeran/openpurse`, at `videos/`. Paths and workflow names below are from before the move. The decision itself still stands.
+
 ## Context
 
 OpenPurse is adding a **Learn** section (#44): short explainers on basic economics with Nigerian examples. Many readers misread the figures the site shows. A common example is "inflation has fallen, yet prices haven't come down", which mixes up prices rising more slowly with prices falling. Video reaches people who won't read a long explainer, especially on phones.

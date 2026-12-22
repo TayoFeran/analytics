@@ -33,6 +33,15 @@ Nothing is half-written in any of these cases: the extract fetches everything be
 - A **test failed**: open the log, find `FAIL`, and look at the test's model and column. Common cause: World Bank renamed an indicator, so an `accepted_values` test on `indicator_name` fails. Update the extract's indicator names and the silver yml, and test in dev first.
 - A **model failed**: reproduce it locally in dev with `.\dbt\run_dbt.ps1 build --select <model>+` and fix it through a PR.
 
+### "openpurse: start the site deploy"
+
+The warehouse is fine: `prod_dwh` was refreshed before this step. Only the website wasn't told to rebuild, so it still shows the previous data.
+
+- **HTTP 401, or `GH_TOKEN` is not set**: `OPENPURSE_DISPATCH_TOKEN` has expired or is missing. Create a new fine-grained token on GitHub (Settings, Developer settings): repository `openpurse` only, *Contents: read and write*, one year. Save it as that secret in this repo.
+- **HTTP 403 or 404**: the token exists but doesn't cover `openpurse`, or lacks *Contents: read and write*.
+
+To update the site straight away: `gh workflow run deploy.yml --repo TayoFeran/openpurse`. If this step passed but the site is old, the problem is in `openpurse`: `gh run list --repo TayoFeran/openpurse --workflow deploy.yml`.
+
 ### A step hangs at "Opening a new connection"
 
 Seen once locally: a MotherDuck connection stalled while dbt opened several connections at once. The job's 30 minute timeout ends it. Re-run. If it repeats, set `threads: 1` for the `prod` target in `dbt/profiles.yml`.
