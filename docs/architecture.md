@@ -31,6 +31,8 @@ The repo and warehouse are shared by unrelated projects. Every layer is organize
 
 Dashboards built on gold live in `dashboards/<dashboard-name>/`, one folder per dashboard, holding its design files and, later, its Power BI project. Today: `dashboards/nigeria-data-dashboard/` (#2).
 
+The public website, [OpenPurse](https://openpurse.pages.dev), is built from gold too, but lives in its own private repo, `TayoFeran/openpurse`. It only reads `prod_dwh`. The tables it reads are recorded in the dbt exposure `openpurse` (`dbt/models/motherduck/gold/_openpurse__exposure.yml`), so check that before renaming or dropping a gold column.
+
 Gold tables today:
 
 | Table | Grain | Source |
@@ -75,11 +77,10 @@ The two databases have identical schemas, and the dbt source reads `{{ target.da
 | What | Where | Runs |
 |---|---|---|
 | Local checks | `.pre-commit-config.yaml` | every `git commit`: file checks, ruff, mypy, sqlfmt, dbt parse, commit message format |
-| `ci` workflow | `.github/workflows/ci.yml` | every PR (checks + `dbt build --target dev` + website build from `dev_dwh`) and push to `main` (checks) |
-| `daily-pipeline` workflow | `.github/workflows/daily-pipeline.yml` | 05:00 UTC daily, on merges that change `dbt/`, `pipelines/` or `data/`, and by hand |
-| `nigeria-data-web` workflow | `.github/workflows/nigeria-data-web.yml` | after each successful `daily-pipeline`, on merges that change the website, and by hand: reads `prod_dwh`, builds the website, deploys it to Cloudflare Pages |
+| `ci` workflow | `.github/workflows/ci.yml` | every PR (checks + `dbt build --target dev`) and push to `main` (checks) |
+| `daily-pipeline` workflow | `.github/workflows/daily-pipeline.yml` | 05:00 UTC daily, on merges that change `dbt/`, `pipelines/` or `data/`, and by hand. Its last step tells `TayoFeran/openpurse` to rebuild and deploy the website |
 
-Secrets: `MOTHERDUCK_TOKEN` lives in `.env` locally (gitignored) and as a GitHub Actions repository secret. `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are GitHub Actions secrets only, used to deploy the website.
+Secrets: `MOTHERDUCK_TOKEN` lives in `.env` locally (gitignored) and as a GitHub Actions repository secret. `OPENPURSE_DISPATCH_TOKEN` is a GitHub Actions secret only: it lets `daily-pipeline` start the deploy in `openpurse`, and expires after a year ([runbook](runbooks/daily-pipeline.md)). The Cloudflare secrets live in `openpurse`.
 
 ## FAAC: moved from Fabric
 

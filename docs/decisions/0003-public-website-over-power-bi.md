@@ -3,6 +3,8 @@
 - Status: accepted
 - Date: 2026-11-09
 
+> **Moved (2026-12-22):** the code this describes now lives in the private repo `TayoFeran/openpurse`, at the repo root. Paths and workflow names below are from before the move. The decision itself still stands.
+
 ## Context
 
 The Nigeria Data Dashboard (#2) exists so that Nigerians and anyone interested can see what public data says about the economy. It was built in Power BI, and the plan was to share it with Publish to web. That has three problems:

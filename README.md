@@ -29,10 +29,10 @@ The FAAC allocation pipeline moved here from **Microsoft Fabric** (#17), and Fab
 
 | Workflow | When | What |
 | --- | --- | --- |
-| `daily-pipeline` | daily 05:00 UTC, on merges that change `dbt/` or `pipelines/`, or by hand ("Run workflow") | World Bank extract into `prod_dwh.bronze`, then `dbt build --target prod`. The only writer to `prod_dwh`. |
+| `daily-pipeline` | daily 05:00 UTC, on merges that change `dbt/` or `pipelines/`, or by hand ("Run workflow") | World Bank extract into `prod_dwh.bronze`, then `dbt build --target prod`, then starts the OpenPurse deploy. The only writer to `prod_dwh`. |
 | `ci` | every PR and push to `main` | pre-commit checks, then `dbt build --target dev` on PRs. |
 
-Both use the `MOTHERDUCK_TOKEN` repository secret. If a run fails, see the [runbook](docs/runbooks/daily-pipeline.md).
+Both use the `MOTHERDUCK_TOKEN` repository secret, and `daily-pipeline` also uses `OPENPURSE_DISPATCH_TOKEN`. If a run fails, see the [runbook](docs/runbooks/daily-pipeline.md).
 
 ## Setup
 
@@ -72,5 +72,7 @@ Follow [`docs/runbooks/adding-a-project.md`](docs/runbooks/adding-a-project.md):
 5. Merge. Changes to `dbt/` or `pipelines/` deploy to prod straight away.
 
 ## Related
+
+[OpenPurse](https://openpurse.pages.dev): the public website built from this warehouse. Its code is in a separate private repo. The data models behind its figures are here, and so are [reports of anything that looks wrong](https://github.com/TayoFeran/analytics/issues).
 
 [`nigeria`](https://github.com/TayoFeran/nigeria): documentation and portfolio repo for the FAAC project. This repo holds the pipeline code; `nigeria` holds the narrative.

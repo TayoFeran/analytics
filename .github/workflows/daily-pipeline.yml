@@ -1,5 +1,6 @@
 # The production pipeline: World Bank API -> prod_dwh.bronze -> dbt build (prod).
 # The only thing that writes to prod_dwh. Runs in GitHub's cloud, so your laptop can be off.
+# Ends by telling the OpenPurse repo to rebuild its site from the fresh data.
 name: daily-pipeline
 
 on:
@@ -55,3 +56,11 @@ jobs:
       - name: dbt build (prod)
         working-directory: dbt
         run: uv run dbt build --target prod --profiles-dir .
+
+      # Steps stop at the first failure, so the site is only rebuilt from a good refresh.
+      # The built-in GITHUB_TOKEN can't reach another repo, hence a separate token. It
+      # expires after a year: see docs/runbooks/daily-pipeline.md.
+      - name: "openpurse: start the site deploy"
+        env:
+          GH_TOKEN: ${{ secrets.OPENPURSE_DISPATCH_TOKEN }}
+        run: gh api repos/TayoFeran/openpurse/dispatches -f event_type=prod-dwh-refreshed
